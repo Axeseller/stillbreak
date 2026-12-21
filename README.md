@@ -1,9 +1,9 @@
 # StillBreak store prototype
 
-Static, single-file prototype (index.html). No build step, no APIs.
+Static site: index.html plus img/ and video/. No build step. Deployed on Vercel from this repo (every push to main redeploys).
 
-Pages (hash routes): `#home` landing, `#catalog` catalogue, `#sh2` / `#sh2-o` / `#laser` product + buy.
-Language toggle ES/EN (remembered in localStorage). Prices, weight, warranty, shipping and the laser cartridge specs are placeholders ("Por definir").
-Product art is SVG illustration until real photos arrive. The Buy button opens a placeholder dialog where Mercado Pago / Stripe checkout will connect.
+Media files the page expects:
+- img/: metal-1.jpg metal-2.jpg metal-3.jpg metal-4.jpg goma-2.jpg goma-4.jpg poster-main-es.jpg poster-main-en.jpg poster-timer-es.jpg poster-timer-en.jpg
+- video/: main-es.mp4 main-en.mp4 timer-es.mp4 timer-en.mp4
 
-Deploy on Vercel: put this folder in a repo (or run `npx vercel` inside it); Vercel serves index.html as-is.
+Note: the pre-launch sign-up form and #admin page use the Claude artifact database, which does not exist on Vercel. They need a real backend before launch.
