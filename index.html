@@ -408,24 +408,6 @@ legend{font-size:14px;color:var(--mute);margin-bottom:8px;padding:0}
 
   </main>
 
-<main id="v-admin" class="view">
-<style>
-.adm table{width:100%;border-collapse:collapse;font-size:14px;margin-top:24px}
-.adm th,.adm td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.adm th{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.adm td.c{font-family:var(--hd);font-weight:700;color:var(--acc);font-size:17px;white-space:nowrap}
-.adm .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
-</style>
-  <section class="band adm">
-    <div class="wrap">
-      <p class="kick">Admin</p>
-      <h2 style="margin-top:14px"><span class="es">Registros de <em>prelanzamiento.</em></span><span class="en">Pre-launch <em>sign-ups.</em></span></h2>
-      <p class="lead" id="adm-st" style="margin-top:16px"></p>
-      <div class="bar" id="adm-bar" hidden><button class="btn cu" type="button" id="adm-csv"><span class="es">Descargar base de datos (CSV)</span><span class="en">Download database (CSV)</span></button><span class="mute" id="adm-n"></span></div>
-      <div class="scroll"><table class="stack" id="adm-t" hidden><thead><tr><th>Código</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>País</th><th>Fecha</th><th>Idioma</th></tr></thead><tbody></tbody></table></div>
-    </div>
-  </section>
-</main>
 
 <style>
 footer{border-top:1px solid var(--line);background:#0A0A0B}
@@ -459,7 +441,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
     <div>
       <h4><span class="es">Ayuda</span><span class="en">Help</span></h4>
       <a href="#offer" data-go="offer"><span class="es">Prelanzamiento</span><span class="en">Pre-launch</span></a>
-      <a href="#admin">Admin</a>
     </div>
     <div class="legal"><span>© 2026 Stillbreak · <span class="es">stillbreak.mx</span><span class="en">stillbreakdryfire.com</span></span><span><span class="es">10,000 repeticiones. Cero cartuchos.</span><span class="en">10,000 reps. Zero rounds.</span></span></div>
   </div>
@@ -535,6 +516,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
       <label><span><span class="es">Teléfono (WhatsApp)</span><span class="en">Phone (WhatsApp)</span></span><input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="+52 33 1234 5678"></label>
       <label><span><span class="es">Confirma tu teléfono (WhatsApp)</span><span class="en">Confirm your phone (WhatsApp)</span></span><input id="r-phone2" name="phone2" type="tel" autocomplete="off" inputmode="tel" required maxlength="24"><small class="mm" id="mm-phone" hidden><span class="es">Los teléfonos no son iguales.</span><span class="en">The phone numbers don't match.</span></small></label>
       <label class="ck"><input id="r-ok" type="checkbox" required><span><span class="es">Acepto que Stillbreak me contacte por correo y WhatsApp sobre el lanzamiento.</span><span class="en">I agree that Stillbreak may contact me by email and WhatsApp about the launch.</span></span></label>
+      <input id="r-web" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="msg" id="r-msg" role="status"></p>
       <button class="btn cu" type="submit" id="r-go"><span class="es">Registrarme</span><span class="en">Sign me up</span></button>
     </form>
@@ -694,12 +676,11 @@ function playAuto(){document.querySelectorAll('video[data-auto]').forEach(v=>{io
 /* routing */
 function route(){
   let h=location.hash.slice(1)||'home';if(h==='sh2-s'){h='sh2';history.replaceState(null,'','#sh2')}
-  const view=P[h]?'product':(h==='catalog'?'catalog':h==='admin'?'admin':'home');
+  const view=P[h]?'product':(h==='catalog'?'catalog':'home');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(view!=='home')document.querySelectorAll('video').forEach(v=>v.pause());
   if(view==='product')renderProduct(h);
-  if(view==='admin')renderAdmin();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -719,9 +700,9 @@ promo.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeProm
 promo.addEventListener('cancel',()=>{try{sessionStorage.setItem('sb-promo','1')}catch(e){}});
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>show(b.dataset.open));
 
-let dbP=null,userP=null,dlP=null;
-try{const u=window.claude?.use;if(u){dbP=window.claude.use('db');userP=window.claude.use('user');dlP=window.claude.use('downloads')}}catch(e){}
-const within=(p,ms)=>Promise.race([p||Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),ms))]);
+/* Sign-ups go to a Google Sheet through a Google Apps Script web app (see google-apps-script/Code.gs).
+   Paste the web app URL (ends in /exec) here. */
+const SHEET_URL='';
 
 /* countries (ISO 3166 alpha-3) */
 const C=[['MEX','México','Mexico'],['USA','Estados Unidos','United States'],['CAN','Canadá','Canada'],['GTM','Guatemala','Guatemala'],['BLZ','Belice','Belize'],['HND','Honduras','Honduras'],['SLV','El Salvador','El Salvador'],['NIC','Nicaragua','Nicaragua'],['CRI','Costa Rica','Costa Rica'],['PAN','Panamá','Panama'],['CUB','Cuba','Cuba'],['DOM','República Dominicana','Dominican Republic'],['PRI','Puerto Rico','Puerto Rico'],['COL','Colombia','Colombia'],['VEN','Venezuela','Venezuela'],['ECU','Ecuador','Ecuador'],['PER','Perú','Peru'],['BOL','Bolivia','Bolivia'],['CHL','Chile','Chile'],['ARG','Argentina','Argentina'],['URY','Uruguay','Uruguay'],['PRY','Paraguay','Paraguay'],['BRA','Brasil','Brazil'],['ABW','Aruba','Aruba'],['ESP','España','Spain'],['PRT','Portugal','Portugal'],['FRA','Francia','France'],['DEU','Alemania','Germany'],['ITA','Italia','Italy'],['GBR','Reino Unido','United Kingdom'],['CZE','República Checa','Czech Republic'],['AUT','Austria','Austria'],['CHE','Suiza','Switzerland'],['POL','Polonia','Poland'],['SWE','Suecia','Sweden'],['NOR','Noruega','Norway'],['FIN','Finlandia','Finland'],['DNK','Dinamarca','Denmark'],['NLD','Países Bajos','Netherlands'],['BEL','Bélgica','Belgium'],['HUN','Hungría','Hungary'],['GRC','Grecia','Greece'],['ZAF','Sudáfrica','South Africa'],['AUS','Australia','Australia'],['NZL','Nueva Zelanda','New Zealand'],['PHL','Filipinas','Philippines'],['JPN','Japón','Japan'],['THA','Tailandia','Thailand'],['ISR','Israel','Israel']];
@@ -733,7 +714,6 @@ const pairs=[['r-email','r-email2','mm-email',v=>v.trim().toLowerCase()],['r-pho
 function checkPair([a,b,m,norm],force){const A=document.getElementById(a),B=document.getElementById(b),M=document.getElementById(m);const show=(force||B.value)&&norm(A.value)!==norm(B.value);M.hidden=!show;B.classList.toggle('bad',!!show);return !show}
 pairs.forEach(p=>{['input','blur'].forEach(ev=>{document.getElementById(p[0]).addEventListener(ev,()=>checkPair(p));document.getElementById(p[1]).addEventListener(ev,()=>checkPair(p))})});
 
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('stillbreak|'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
 const reg=document.getElementById('reg'),msg=document.getElementById('r-msg'),goBtn=document.getElementById('r-go');
 const tx=(es,en)=>lang==='en'?en:es;
@@ -753,33 +733,21 @@ reg.addEventListener('submit',async e=>{
   if(!checkPair(pairs[1],true))return err(tx('Los teléfonos no son iguales.','The phone numbers don\'t match.'));
   if(!document.getElementById('r-ok').checked)return err(tx('Marca la casilla para que podamos contactarte.','Tick the box so we can contact you.'));
   goBtn.disabled=true;msg.textContent=tx('Registrando…','Signing you up…');
-  const d=new Date(),pad=n=>String(n).padStart(2,'0');
-  const fecha=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  const dcode=`${pad(d.getDate())}${pad(d.getMonth()+1)}${d.getFullYear()}`;
   let code=null,problem=null;
   try{
-    const db=await within(dbP,10000),user=await within(userP,5000);
-    if(!db||!user)throw new Error('nodb');
-    const uid=await user.id();
-    const mine=await db.doc('registros/'+uid).get();
-    if(mine.exists){problem=tx('Ya hay un registro con esta cuenta. Tu código es '+mine.data().codigo+'.','There is already a sign-up from this account. Your code is '+mine.data().codigo+'.')}
-    else{
-      const he=await sha('e:'+email),hp=await sha('t:'+digits);
-      const [se,sp]=await Promise.all([db.doc('indice/'+he).get(),db.doc('indice/'+hp).get()]);
-      if(se.exists)problem=tx('Este correo electrónico ya está registrado.','This email address is already registered.');
-      else if(sp.exists)problem=tx('Este teléfono ya está registrado.','This phone number is already registered.');
-      else{
-        const cs=await db.doc('contador/registros').get();
-        const n=cs.exists&&cs.data().n>=200?cs.data().n+1:200;
-        await db.doc('contador/registros').set({n});
-        code=`${n}-${country}-${dcode}`;
-        await db.doc('registros/'+uid).set({codigo:code,numero:n,nombre:name,correo:email,telefono:phone,pais:country,mexico:country==='MEX',idioma:lang,fecha,correo_enviado:false});
-        await Promise.all([db.doc('indice/'+he).set({f:fecha}),db.doc('indice/'+hp).set({f:fecha})]);
-      }
-    }
-  }catch(x){code=null;if(!problem)problem='save'}
+    if(!SHEET_URL)throw new Error('nourl');
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,email,phone,country,lang,website:document.getElementById('r-web').value}),signal:ctl.signal});
+    clearTimeout(tm);
+    const j=await r.json();
+    if(j.ok)code=j.code;
+    else if(j.error==='email')problem=tx('Este correo electrónico ya está registrado.','This email address is already registered.');
+    else if(j.error==='phone')problem=tx('Este teléfono ya está registrado.','This phone number is already registered.');
+    else problem='save';
+  }catch(x){code=null;problem='save'}
   goBtn.disabled=false;msg.textContent='';
-  if(problem&&problem!=='save')return err(problem);
+  if(problem==='save')return err(tx('No pudimos completar tu registro. Intenta de nuevo en un momento.','We couldn\'t complete your sign-up. Please try again in a moment.'));
+  if(problem)return err(problem);
   const mx=country==='MEX';
   document.getElementById('ok-t').innerHTML=mx?tx('Ya estás <em>dentro.</em>','You\'re <em>in.</em>'):tx('Tendrás la <em>primicia.</em>','You\'ll be <em>first.</em>');
   const cEl=document.getElementById('ok-code');cEl.hidden=!code;cEl.textContent=code||'';
@@ -787,32 +755,8 @@ reg.addEventListener('submit',async e=>{
   document.getElementById('ok-p').textContent=(mx
     ?tx(`Gracias, ${name}. Te enviaremos este código por correo a ${email}. Antes del lanzamiento oficial del ${LAUNCH.es} te escribiremos con los detalles de tu regalo en tu primer pedido y, si quedaste entre los primeros 25, tu 12% de descuento.`,`Thanks, ${name}. We'll email this code to ${email}. Before the official launch on ${LAUNCH.en} we'll reach you with details of the gift on your first order and, if you made the first 25, your 12% discount.`)
     :tx(`Gracias, ${name}. Te enviaremos este código por correo a ${email} y te avisaremos antes que a nadie cuando Stillbreak se lance en tu región.`,`Thanks, ${name}. We'll email this code to ${email} and tell you first when Stillbreak launches in your region.`));
-  document.getElementById('ok-n').textContent=code?tx('Guarda tu código: lo necesitarás para tu promoción.','Keep your code: you\'ll need it for your offer.'):tx('Prototipo: en esta vista el registro no se pudo guardar. En la tienda final se conectará al sistema de registros.','Prototype: this view could not save the sign-up. The final store will connect it to the sign-up system.');
+  document.getElementById('ok-n').textContent=code?tx('Guarda tu código: lo necesitarás para tu promoción.','Keep your code: you\'ll need it for your offer.'):'';
   reg.reset();csel.value='MEX';pairs.forEach(p=>{document.getElementById(p[2]).hidden=true;document.getElementById(p[1]).classList.remove('bad')});show('ok');
-});
-
-/* admin view: only readable by the artifact owner/admins */
-let rows=[];
-async function renderAdmin(){
-  const st=document.getElementById('adm-st'),t=document.getElementById('adm-t'),bar=document.getElementById('adm-bar');
-  st.textContent=tx('Cargando…','Loading…');t.hidden=true;bar.hidden=true;
-  try{
-    const db=await within(dbP,10000);if(!db)throw 0;
-    const snap=await db.collection('registros').get();
-    rows=snap.docs.map(x=>x.data()).sort((a,b)=>(a.numero||0)-(b.numero||0));
-    const tb=t.querySelector('tbody');tb.textContent='';
-    rows.forEach(r=>{const tr=document.createElement('tr');[['c',r.codigo],['',r.nombre],['',r.correo],['',r.telefono],['',r.pais],['',r.fecha],['',r.idioma]].forEach(([c,v])=>{const td=document.createElement('td');if(c)td.className=c;td.textContent=v??'';tr.appendChild(td)});tb.appendChild(tr)});
-    document.getElementById('adm-n').textContent=tx(`${rows.length} registros · México: ${rows.filter(r=>r.pais==='MEX').length}`,`${rows.length} sign-ups · Mexico: ${rows.filter(r=>r.pais==='MEX').length}`);
-    st.textContent=rows.length?'':tx('Aún no hay registros.','No sign-ups yet.');
-    t.hidden=!rows.length;bar.hidden=false;
-  }catch(e){st.textContent=tx('Solo el administrador tiene acceso a esta sección.','Only the administrator can access this section.')}
-}
-document.getElementById('adm-csv').addEventListener('click',async()=>{
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const head=['codigo','numero','nombre','correo','telefono','pais','fecha','idioma'];
-  const csv='\ufeff'+[head.join(','),...rows.map(r=>head.map(h=>q(r[h])).join(','))].join('\r\n');
-  try{const dl=await within(dlP,8000);if(!dl)throw 0;const d=new Date();await dl.save({filename:`stillbreak-registros-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`,data:csv})}
-  catch(e){document.getElementById('adm-n').textContent=tx('No se pudo descargar el archivo en esta vista.','The file could not be downloaded in this view.')}
 });
 
 let saved='es';try{saved=localStorage.getItem('sb-lang')||'es'}catch(e){}
