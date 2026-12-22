@@ -29,6 +29,8 @@ const alts = {
   'metal-4': T('Stillbreak con punto de impacto metálico montado en la pistola', 'Stillbreak with the metal impact point mounted on the pistol'),
   'goma-2': T('Stillbreak con punto de impacto de goma', 'Stillbreak with the rubber impact point'),
   'goma-4': T('Stillbreak con punto de impacto de goma montado en la pistola', 'Stillbreak with the rubber impact point mounted on the pistol'),
+  'p07-metal': T('Stillbreak con punto de impacto metálico montado en la CZ P-07', 'Stillbreak with the metal impact point mounted on the CZ P-07'),
+  'p07-goma': T('Stillbreak con punto de impacto de goma montado en la CZ P-07', 'Stillbreak with the rubber impact point mounted on the CZ P-07'),
 };
 const terms = [
   ['25', T('12% para los primeros 25 en México', '12% off for the first 25 in Mexico'), T('Las primeras 25 personas en México que se registren obtienen 12% de descuento.', 'The first 25 people in Mexico who sign up get 12% off.')],
@@ -43,11 +45,11 @@ const why = [
 ];
 const products = {
   sh2: {
-    name: 'Stillbreak SH2', gun: 'CZ Shadow 2', photos: ['metal-1', 'metal-4', 'goma-2', 'goma-4', 'metal-3'], note: T('', ''),
+    name: 'Stillbreak SH2', gun: 'CZ Shadow 2', photos: ['metal-1', 'metal-4', 'goma-2', 'goma-4', 'metal-3'],
     desc: T('Un solo equipo, dos formas de entrenar. Con el punto de impacto metálico tu timer detecta cada disparo en seco y mides tus splits; con el de goma entrenas en silencio, en casa, a cualquier hora.', 'One trainer, two ways to train. With the metal impact point your shot timer hears every dry-fire break and you measure your splits; with the rubber one you train in silence, at home, any time.'),
   },
   p07: {
-    name: 'Stillbreak P07', gun: 'CZ P-07', photos: ['metal-1', 'goma-2', 'metal-3'], note: T('Fotos montado en la CZ P-07 próximamente.', 'Photos mounted on the CZ P-07 coming soon.'),
+    name: 'Stillbreak P07', gun: 'CZ P-07', photos: ['metal-1', 'p07-metal', 'goma-2', 'p07-goma', 'metal-3'],
     desc: T('Un solo equipo, dos formas de entrenar, ahora para tu CZ P-07. Con el punto de impacto metálico tu timer detecta cada disparo en seco y mides tus splits; con el de goma entrenas en silencio, en casa, a cualquier hora.', 'One trainer, two ways to train, now for your CZ P-07. With the metal impact point your shot timer hears every dry-fire break and you measure your splits; with the rubber one you train in silence, at home, any time.'),
   },
 };
@@ -207,7 +209,7 @@ for (const l of ['es', 'en']) {
       desc: t(`Stillbreak para ${p.gun}. Repite el jalón corto sin ciclar la corredera. Incluye punto metálico, que tu timer detecta, y de goma, silencioso. $2,250 MXN más envío.`, `Stillbreak for the ${p.gun}. Repeat the short trigger press without racking the slide. Includes a metal impact point your timer detects and a silent rubber one. $2,250 MXN plus shipping.`),
       main: part.product,
       vars: {
-        name: p.name, tag: `${p.gun} · ${incl[l]}`, desc: p.desc[l], 'photo-note': p.note[l],
+        name: p.name, tag: `${p.gun} · ${incl[l]}`, desc: p.desc[l],
         photo: photo(p.photos[0], l), thumbs: thumbs(p.photos, l),
         guns: Object.entries(products).map(([k, o]) => `<label class="opt"><input type="radio" name="gun" value="${k}" data-href="${url[l][k]}"${k === id ? ' checked' : ''}><span>${o.gun}<small>${o.name}</small></span><em>$2,250</em></label>`).join(''),
         included: [[t('Punto de impacto metálico', 'Metal impact point'), t('Detectable por timer', 'Timer-detectable')], [t('Punto de impacto de goma', 'Rubber impact point'), t('Silencioso', 'Silent')]]
