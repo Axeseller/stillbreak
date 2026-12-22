@@ -1,0 +1,57 @@
+<dialog id="promo" aria-labelledby="promo-t">
+  <div class="dl" id="pv-offer">
+    <button class="x" type="button" data-close aria-label="Cerrar / Close">×</button>
+    <div class="hd">
+      <svg viewBox="0 0 1189 162" style="width:150px;height:auto" aria-hidden="true"><use href="#mark"/></svg>
+      <p class="kick"><span class="es">Campaña de prelanzamiento · México</span><span class="en">Pre-launch campaign · Mexico</span></p>
+      <h2 id="promo-t"><span class="es">Obtén tu descuento de <em>prelanzamiento.</em></span><span class="en">Get your pre-launch <em>discount.</em></span></h2>
+    </div>
+    <ul>{{terms}}</ul>
+    <button class="btn cu" type="button" data-step="form"><span class="es">Quiero registrarme</span><span class="en">Sign me up</span></button>
+    <button class="skip" type="button" data-close><span class="es">Ahora no</span><span class="en">Not now</span></button>
+  </div>
+  <div class="dl" id="pv-buy" hidden>
+    <button class="x" type="button" data-close aria-label="Cerrar / Close">×</button>
+    <div class="hd">
+      <svg viewBox="0 0 1189 162" style="width:150px;height:auto" aria-hidden="true"><use href="#mark"/></svg>
+      <p class="kick"><span class="es">Lanzamiento oficial · 31 de enero de 2027</span><span class="en">Official launch · January 31, 2027</span></p>
+      <h2><span class="es">Aún no está <em>a la venta.</em></span><span class="en">Not on sale <em>yet.</em></span></h2>
+      <p class="mute" style="font-size:15px"><span class="es">Stillbreak se lanza el 31 de enero de 2027. Por ahora solo puedes registrarte y asegurar las promociones de prelanzamiento:</span><span class="en">Stillbreak launches on January 31, 2027. For now you can only sign up and lock in the pre-launch offers:</span></p>
+    </div>
+    <ul>{{terms}}</ul>
+    <button class="btn cu" type="button" data-step="form"><span class="es">Aquí regístrate</span><span class="en">Sign up here</span></button>
+    <button class="skip" type="button" data-close><span class="es">Ahora no</span><span class="en">Not now</span></button>
+  </div>
+  <div class="dl" id="pv-form" hidden>
+    <button class="x" type="button" data-close aria-label="Cerrar / Close">×</button>
+    <div class="hd">
+      <p class="kick"><span class="es">Registro de prelanzamiento</span><span class="en">Pre-launch sign-up</span></p>
+      <h2><span class="es">Entrena el <em>instante.</em></span><span class="en">Train the <em>stillness.</em></span></h2>
+      <p class="mute" style="font-size:15px"><span class="es">Déjanos tus datos y te escribimos por correo y WhatsApp.</span><span class="en">Leave your details and we'll reach you by email and WhatsApp.</span></p>
+    </div>
+    <form class="f" id="reg" novalidate>
+      <label><span><span class="es">Nombre completo</span><span class="en">Full name</span></span><input id="r-name" name="name" autocomplete="name" required maxlength="120"></label>
+      <label><span><span class="es">Correo electrónico</span><span class="en">Email</span></span><input id="r-email" name="email" type="email" autocomplete="email" required maxlength="160"></label>
+      <label><span><span class="es">Confirma tu correo electrónico</span><span class="en">Confirm your email</span></span><input id="r-email2" name="email2" type="email" autocomplete="off" required maxlength="160"><small class="mm" id="mm-email" hidden><span class="es">Los correos electrónicos no son iguales.</span><span class="en">The email addresses don't match.</span></small></label>
+      <label><span><span class="es">País</span><span class="en">Country</span></span>
+        <select id="r-country" name="country" autocomplete="off"></select>
+      </label>
+      <label><span><span class="es">Teléfono (WhatsApp)</span><span class="en">Phone (WhatsApp)</span></span><input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="+52 33 1234 5678"></label>
+      <label><span><span class="es">Confirma tu teléfono (WhatsApp)</span><span class="en">Confirm your phone (WhatsApp)</span></span><input id="r-phone2" name="phone2" type="tel" autocomplete="off" inputmode="tel" required maxlength="24"><small class="mm" id="mm-phone" hidden><span class="es">Los teléfonos no son iguales.</span><span class="en">The phone numbers don't match.</span></small></label>
+      <label class="ck"><input id="r-ok" type="checkbox" required><span><span class="es">Acepto que Stillbreak me contacte por correo y WhatsApp sobre el lanzamiento.</span><span class="en">I agree that Stillbreak may contact me by email and WhatsApp about the launch.</span></span></label>
+      <input id="r-web" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="msg" id="r-msg" role="status"></p>
+      <button class="btn cu" type="submit" id="r-go"><span class="es">Registrarme</span><span class="en">Sign me up</span></button>
+    </form>
+  </div>
+  <div class="dl ok" id="pv-ok" hidden>
+    <button class="x" type="button" data-close aria-label="Cerrar / Close">×</button>
+    <svg viewBox="0 0 1189 162" style="width:150px;height:auto" aria-hidden="true"><use href="#mark"/></svg>
+    <h2 id="ok-t"></h2>
+    <p class="mute" id="ok-cl" style="margin-top:8px"></p>
+    <p class="code" id="ok-code" hidden></p>
+    <p class="lead" id="ok-p"></p>
+    <p class="note" id="ok-n"></p>
+    <button class="btn cu" type="button" data-close style="margin-top:22px"><span class="es">Listo</span><span class="en">Done</span></button>
+  </div>
+</dialog>
