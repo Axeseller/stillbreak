@@ -1,0 +1,47 @@
+<main>
+  <section class="band">
+    <div class="wrap">
+      <p class="crumbs"><a href="{{home}}"><span class="es">Inicio</span><span class="en">Home</span></a> / <a href="{{catalog}}"><span class="es">Catálogo</span><span class="en">Catalogue</span></a> / <span>{{name}}</span></p>
+      <div class="pgrid">
+        <div class="gallery">
+          <div class="pimg" id="p-img">{{photo}}</div>
+          <div class="thumbs" id="p-thumbs">{{thumbs}}</div>
+        </div>
+        <form class="buy" id="buy">
+          <div>
+            <p id="p-tag" style="color:var(--acc);font-weight:600;font-size:14px;margin-bottom:10px;letter-spacing:.04em">{{tag}}</p>
+            <h1>{{name}}</h1>
+            <p class="lead" style="margin-top:16px">{{desc}}</p>
+          </div>
+          <p class="pp">$2,250 MXN<small><span class="es">Más envío</span><span class="en">Plus shipping</span></small><small class="eq"><span class="es">Precio equivalente a menos de 150 disparos con fuego real.</span><span class="en">Price equivalent to less than 150 live rounds.</span></small></p>
+          <fieldset id="p-gun"><legend><span class="es">Modelo de arma</span><span class="en">Gun model</span></legend>{{guns}}</fieldset>
+          <fieldset id="p-model"><legend><span class="es">Incluye</span><span class="en">Included</span></legend>{{included}}</fieldset>
+          <fieldset id="p-addon">
+            <legend><span class="es">Puntos de impacto adicionales · $390 MXN c/u</span><span class="en">Additional impact points · $390 MXN each</span></legend>
+            <div class="xrow"><span><span class="es">Punto de impacto metálico</span><span class="en">Metal impact point</span></span><div class="qty"><button type="button" data-x="m" data-d="-1" aria-label="-">−</button><input id="x-m" type="number" min="0" max="10" value="0" inputmode="numeric" aria-label="Extra metal"><button type="button" data-x="m" data-d="1" aria-label="+">+</button></div></div>
+            <div class="xrow"><span><span class="es">Punto de impacto de goma</span><span class="en">Rubber impact point</span></span><div class="qty"><button type="button" data-x="r" data-d="-1" aria-label="-">−</button><input id="x-r" type="number" min="0" max="10" value="0" inputmode="numeric" aria-label="Extra rubber"><button type="button" data-x="r" data-d="1" aria-label="+">+</button></div></div>
+          </fieldset>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <span class="mute" style="font-size:14px"><span class="es">Cantidad</span><span class="en">Quantity</span></span>
+            <div class="qty"><button type="button" id="q-dn" aria-label="-">−</button><input id="q" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" id="q-up" aria-label="+">+</button></div>
+          </div>
+          <p class="tot"><span><span class="es">Total</span><span class="en">Total</span><small><span class="es">Más envío</span><span class="en">Plus shipping</span></small></span><b id="tot">$2,250 MXN</b></p>
+          <div class="warn" role="note" style="margin-top:0"><b><span class="es">Solo entrenamiento en seco</span><span class="en">Dry-fire only</span></b><span class="es">Nunca se debe utilizar con munición real. Entrena asegurándote de que la munición real no esté a tu alcance.</span><span class="en">Never use it with live ammunition. Train with live ammunition out of reach.</span></div>
+          <p class="sanote"><b><span class="es">Nota importante:</span><span class="en">Important note:</span></b> <span class="es">El Stillbreak solo funciona con mecanismos SA/DA. Si tu arma es exclusiva de acción simple, <strong>NO</strong> funcionará.</span><span class="en">Stillbreak only works with SA/DA actions. If your gun is single-action only, it will <strong>NOT</strong> work.</span></p>
+          <button class="btn cu" type="submit"><span class="es">Comprar</span><span class="en">Buy now</span></button>
+          <p class="pay"><span class="es">Pago con Mercado Pago o Stripe · próximamente</span><span class="en">Pay with Mercado Pago or Stripe · coming soon</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="band" style="background:var(--bg2);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <h2><span class="es">Especifi<em>caciones.</em></span><span class="en">Specifi<em>cations.</em></span></h2>
+      <dl class="specs" id="p-specs">{{specs}}</dl>
+      <div id="p-incl-wrap">
+        <h3 style="margin-top:48px"><span class="es">En la caja</span><span class="en">In the box</span></h3>
+        <div class="incl" id="p-incl">{{box}}</div>
+      </div>
+    </div>
+  </section>
+  </main>
